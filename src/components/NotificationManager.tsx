@@ -8,7 +8,7 @@
  * 4. إدارة حالة الإشعارات
  */
 
-import React, { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { 
   setupNotifications, 
   onForegroundMessage, 
@@ -305,9 +305,9 @@ export function NotificationManager({ userId, onNotificationReceived }: Notifica
  * Hook مخصص لإدارة الإشعارات
  * يمكن استخدامه في أي مكون آخر
  */
-export function useNotifications(userId?: string) {
+export function useNotifications() {
   const [notifications, setNotifications] = useState<LocalNotification[]>([])
-  const [isEnabled, setIsEnabled] = useState(false)
+  const [isEnabled] = useState(false)
 
   const addNotification = useCallback((notification: NotificationPayload) => {
     const newNotification: LocalNotification = {

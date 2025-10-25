@@ -58,7 +58,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed }) => {
 
       {/* Navigation */}
       <nav className="flex-1 p-4 space-y-2">
-        {NAV_ITEMS.map((item) => {
+        {NAV_ITEMS.map((item: any) => {
           const Icon = iconMap[item.icon as keyof typeof iconMap];
           
           return (
@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed }) => {
               {/* Submenu */}
               {item.children && !isCollapsed && (
                 <div className="mr-6 mt-1 space-y-1">
-                  {item.children.map((child) => (
+                  {item.children.map((child: any) => (
                     <NavLink
                       key={child.href}
                       to={child.href}

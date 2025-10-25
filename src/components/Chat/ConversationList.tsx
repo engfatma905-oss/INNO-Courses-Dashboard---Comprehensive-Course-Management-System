@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import  { useState } from 'react'
 import { ChatConversation } from '@/types'
-import { api } from '@/services/api'
 import { cn } from '@/utils/cn'
-import { MessageCircle, Clock, User } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 
 interface ConversationListProps {
   conversations: ChatConversation[]
@@ -25,21 +24,6 @@ export function ConversationList({
   const filteredConversations = conversations.filter(conversation =>
     conversation.student.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
-
-  const formatLastMessageTime = (date: Date | undefined) => {
-    if (!date) return ''
-    
-    const now = new Date()
-    const diffInHours = (now.getTime() - date.getTime()) / (1000 * 60 * 60)
-    
-    if (diffInHours < 1) {
-      return 'الآن'
-    } else if (diffInHours < 24) {
-      return `${Math.floor(diffInHours)} ساعة`
-    } else {
-      return date.toLocaleDateString('ar-SA')
-    }
-  }
 
   if (isLoading) {
     return (

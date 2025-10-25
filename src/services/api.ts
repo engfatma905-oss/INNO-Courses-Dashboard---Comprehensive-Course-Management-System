@@ -450,8 +450,12 @@ export const modulesApi = {
   },
   delete: async (id: string): Promise<ApiResponse<{ message: string }>> => {
     try {
-      return await apiRequest<ApiResponse<{ message: string }>>(`/modules/${id}`, { method: 'DELETE' });
+      console.log(`🗑️ Deleting module: ${id}`);
+      const response = await apiRequest<ApiResponse<{ message: string }>>(`/modules/admin/${id}`, { method: 'DELETE' });
+      console.log('✅ Module deleted successfully:', response);
+      return response;
     } catch (error) {
+      console.error('❌ Error deleting module:', error);
       if (error instanceof ApiError) throw error;
       throw new ApiError(0, 'خطأ في حذف الوحدة');
     }

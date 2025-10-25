@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/UI/Card';
 import Button from '@/components/UI/Button';
-import { Eye, EyeOff, Lock, Mail, BookOpen } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 
 const LoginForm: React.FC = () => {
   const { login, state } = useApp();

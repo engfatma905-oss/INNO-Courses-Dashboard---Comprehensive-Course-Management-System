@@ -3,7 +3,7 @@ import { ChatConversation, ChatMessage } from '@/types'
 import { ConversationList } from '@/components/Chat/ConversationList'
 import { ChatBox } from '@/components/Chat/ChatBox'
 import PageHeader from '@/components/UI/PageHeader'
-import { MessageCircle, Users } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { useChat } from '@/contexts/ChatContext'
 
 function ChatPage() {

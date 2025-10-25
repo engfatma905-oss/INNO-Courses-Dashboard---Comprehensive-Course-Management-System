@@ -4,6 +4,7 @@ import { Course, CourseModule, ModuleFormData } from '@/types';
 import Button from '@/components/UI/Button';
 import { Card } from '@/components/UI/Card';
 import PageHeader from '@/components/UI/PageHeader';
+import ConfirmationDialog from '@/components/ConfirmationDialog';
 import { Plus, Edit, Trash2, BookOpen, Loader2, Hash } from 'lucide-react';
 
 const ModulesPage: React.FC = () => {
@@ -16,6 +17,7 @@ const ModulesPage: React.FC = () => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteModuleId, setDeleteModuleId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     if (courses.length === 0) fetchCourses();
@@ -72,6 +74,24 @@ const ModulesPage: React.FC = () => {
     setDeleteModuleId(id);
   };
 
+  const confirmDelete = async () => {
+    if (!deleteModuleId) return;
+    
+    setIsDeleting(true);
+    try {
+      const success = await deleteModule(deleteModuleId);
+      if (success) {
+        setDeleteModuleId(null);
+        if (selectedCourseId) await refreshModules(selectedCourseId);
+      } else {
+        console.error('Failed to delete module');
+      }
+    } catch (error) {
+      console.error('Error deleting module:', error);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   const handleCancelEdit = () => {
     setEditingId(null);
@@ -318,10 +338,22 @@ const ModulesPage: React.FC = () => {
         </Card>
       )}
       </div>
+
+      {/* Confirmation Dialog */}
+      <ConfirmationDialog
+        isOpen={!!deleteModuleId}
+        onClose={() => setDeleteModuleId(null)}
+        onConfirm={confirmDelete}
+        title="حذف الوحدة"
+        message="هل أنت متأكد من حذف هذه الوحدة؟ سيتم حذف جميع الدروس المرتبطة بها أيضاً."
+        confirmText="حذف"
+        cancelText="إلغاء"
+        isLoading={isDeleting}
+        variant="danger"
+      />
     </>
   );
 };
 
 export default ModulesPage;
-
 

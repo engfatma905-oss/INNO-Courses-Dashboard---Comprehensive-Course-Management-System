@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Bell, Search, User, LogOut } from 'lucide-react';
+import { Menu, LogOut } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 
 interface HeaderProps {
@@ -9,7 +9,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const { state, logout } = useApp();
-  const { user } = state;
+  const {  } = state;
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4">
       <div className="flex items-center justify-between">

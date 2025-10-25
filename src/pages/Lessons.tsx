@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import { Course, CourseModule, Lesson, LessonFormData } from '@/types';
 import Button from '@/components/UI/Button';
-import { Card, CardContent } from '@/components/UI/Card';
+import { Card } from '@/components/UI/Card';
 import PageHeader from '@/components/UI/PageHeader';
 import { Plus, Edit, Trash2, BookOpen, Loader2, Clock, Lock, Play } from 'lucide-react';
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react'
-import { Send, Paperclip, Smile } from 'lucide-react'
+import { Send } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
 interface MessageInputProps {

@@ -13,7 +13,6 @@ export default function CyclesPage () {
   const [cycles, setCycles] = useState<Cycle[]>([])
   const [courses, setCourses] = useState<Course[]>([])
   const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState<Cycle | null>(null)
   const [filterStatus, setFilterStatus] = useState<CycleStatus | 'ALL'>('ALL')
@@ -32,13 +31,11 @@ export default function CyclesPage () {
 
   async function loadCycles () {
     setIsLoading(true)
-    setError(null)
     try {
       const list = await api.cycles.getAll()
       setCycles(list)
     } catch (err) {
-      setError('فشل في جلب الدورات')
-      console.error(err)
+      console.error('فشل في جلب الدورات', err)
     } finally {
       setIsLoading(false)
     }
