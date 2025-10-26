@@ -134,6 +134,7 @@ const ModulesPage: React.FC = () => {
       
       <div className="space-y-8 p-6">
         {/* Page Header */}
+                {/* Page Header */}
         <PageHeader
           title="إدارة الوحدات"
           subtitle="إدارة وحدات الكورسات والمحتوى التعليمي"
