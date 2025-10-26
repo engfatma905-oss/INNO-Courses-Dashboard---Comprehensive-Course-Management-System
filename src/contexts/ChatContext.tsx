@@ -31,9 +31,9 @@ export function ChatProvider({ children }: ChatProviderProps) {
     setError(null)
     
     try {
-      // console.log('💬 Loading conversations from API...')
+      console.log('hello')
       const response = await api.chat.getAdminConversations()
-      // console.log('📡 API response:', response)
+      console.log('📡 API response:', response)
       
       let conversationsData: ChatConversation[] = []
       if (Array.isArray(response)) {
@@ -44,10 +44,10 @@ export function ChatProvider({ children }: ChatProviderProps) {
         conversationsData = response.data
       }
       
-      // console.log('✅ Processed conversations:', conversationsData)
+      console.log('✅ Processed conversations:', conversationsData)
       setConversations(conversationsData)
     } catch (error) {
-      // console.error('❌ Error loading conversations:', error)
+      console.error('❌ Error loading conversations:', error)
       setError('فشل في جلب المحادثات')
     } finally {
       setIsLoading(false)
