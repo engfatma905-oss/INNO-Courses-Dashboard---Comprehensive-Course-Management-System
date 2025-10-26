@@ -1123,6 +1123,36 @@ export const notificationsApi = {
       if (error instanceof ApiError) throw error
       throw new ApiError(0, 'خطأ في إرسال الإشعار')
     }
+  },
+
+  // جلب إشعارات الأدمن
+  getAdminNotifications: async (): Promise<any> => {
+    try {
+      console.log('🔔 Fetching admin notifications...')
+      const response = await apiRequest<any>('/notifications/admin')
+      console.log('✅ Admin notifications fetched successfully:', response)
+      return response
+    } catch (error) {
+      console.error('❌ Error fetching admin notifications:', error)
+      if (error instanceof ApiError) throw error
+      throw new ApiError(0, 'خطأ في جلب الإشعارات')
+    }
+  },
+
+  // تعليم الإشعار كمقروء
+  markAsRead: async (notificationId: string): Promise<ApiResponse<{ message: string }>> => {
+    try {
+      console.log('🔔 Marking notification as read:', notificationId)
+      const response = await apiRequest<ApiResponse<{ message: string }>>(`/notifications/${notificationId}/read`, {
+        method: 'PATCH'
+      })
+      console.log('✅ Notification marked as read successfully:', response)
+      return response
+    } catch (error) {
+      console.error('❌ Error marking notification as read:', error)
+      if (error instanceof ApiError) throw error
+      throw new ApiError(0, 'خطأ في تحديث حالة الإشعار')
+    }
   }
 }
 

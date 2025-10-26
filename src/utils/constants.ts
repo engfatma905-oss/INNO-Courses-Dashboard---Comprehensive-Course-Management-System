@@ -36,11 +36,11 @@ export const NAV_ITEMS = [
     href: '/instructors',
     icon: 'GraduationCap',
   },
-  // {
-  //   title: 'الإشعارات',
-  //   href: '/notifications',
-  //   icon: 'Bell',
-  // },
+  {
+    title: 'الإشعارات',
+    href: '/notifications',
+    icon: 'Bell',
+  },
   // {
   //   title: 'الإعدادات',
   //   href: '/settings',

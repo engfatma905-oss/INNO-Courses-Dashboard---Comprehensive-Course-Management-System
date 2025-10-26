@@ -13,7 +13,7 @@ import LessonsPage from '@/pages/Lessons';
 import Settings from '@/pages/Settings';
 import CyclesPage from '@/pages/Cycles';
 import Chat from '@/pages/Chat';
-// import NotificationsPage from '@/pages/Notifications';
+import NotificationsPage from '@/pages/Notifications';
 import { NotificationManager } from '@/components/NotificationManager';
 import { useApp } from '@/contexts/AppContext';
 import { useEffect } from 'react';
@@ -97,7 +97,7 @@ function AppContent() {
             <Route path="/payments" element={<PaymentsPage />} />
             <Route path="/instructors" element={<Instructors />} />
             <Route path="/settings" element={<Settings />} />
-            {/* <Route path="/notifications" element={<NotificationsPage />} /> */}
+            <Route path="/notifications" element={<NotificationsPage />} />
           </Routes>
         </Layout>
         

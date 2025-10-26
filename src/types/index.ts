@@ -376,3 +376,16 @@ export interface CourseCycleSummary {
   cycleId: string;
   cycleStatus: CycleStatus;
 }
+
+// Notifications Types
+export interface Notification {
+  id: string;
+  userId: string;
+  title_en: string;
+  title_ar: string;
+  body_en: string;
+  body_ar: string;
+  data?: Record<string, any>;
+  is_read: boolean;
+  createdAt: string;
+}
