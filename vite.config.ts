@@ -10,4 +10,12 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    host: true,
+    port: 4173,
+  },
+  preview: {
+    port: 4173,
+    allowedHosts: ['courses-dashboard.inno-code.com'],
+  },
 })
