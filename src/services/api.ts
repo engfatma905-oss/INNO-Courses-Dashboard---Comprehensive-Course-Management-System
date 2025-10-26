@@ -1078,6 +1078,54 @@ export const cyclesApi = {
   }
 }
 
+// Notifications API
+export const notificationsApi = {
+  // حفظ أو تحديث FCM Token للمستخدم
+  saveDeviceToken: async (fcmToken: string): Promise<ApiResponse<{ message: string }>> => {
+    try {
+      console.log('📱 Saving FCM Device Token...')
+      const response = await apiRequest<ApiResponse<{ message: string }>>('/notifications/device-token', {
+        method: 'PATCH',
+        body: JSON.stringify({ fcmToken })
+      })
+      console.log('✅ Device token saved successfully:', response)
+      return response
+    } catch (error) {
+      console.error('❌ Error saving device token:', error)
+      if (error instanceof ApiError) throw error
+      throw new ApiError(0, 'خطأ في حفظ رمز الجهاز')
+    }
+  },
+
+  // إرسال إشعار (Admin only)
+  sendNotification: async (data: {
+    type: 'general' | 'course' | 'student' | 'scheduled'
+    notification: {
+      title: string
+      body: string
+      image?: string
+      url?: string
+      data?: any
+    }
+    targetIds?: string[]
+    scheduledAt?: Date
+  }): Promise<ApiResponse<{ message: string }>> => {
+    try {
+      console.log('🔔 Sending notification:', data)
+      const response = await apiRequest<ApiResponse<{ message: string }>>('/notifications/send', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      })
+      console.log('✅ Notification sent successfully:', response)
+      return response
+    } catch (error) {
+      console.error('❌ Error sending notification:', error)
+      if (error instanceof ApiError) throw error
+      throw new ApiError(0, 'خطأ في إرسال الإشعار')
+    }
+  }
+}
+
 export const api = {
   auth: authApi,
   courses: coursesApi,
@@ -1090,6 +1138,7 @@ export const api = {
   payments: paymentsApi,
   chat: chatApi,
   cycles: cyclesApi,
+  notifications: notificationsApi,
 };
 
 export default api;
