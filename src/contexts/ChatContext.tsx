@@ -35,7 +35,6 @@ export function ChatProvider({ children }: ChatProviderProps) {
       const response = await api.chat.getAdminConversations()
       console.log('📡 API response:', response)
       
-      // التحقق من هيكل الاستجابة
       let conversationsData: ChatConversation[] = []
       if (Array.isArray(response)) {
         conversationsData = response
@@ -58,7 +57,6 @@ export function ChatProvider({ children }: ChatProviderProps) {
   const addConversation = (conversation: ChatConversation) => {
     console.log('➕ Adding new conversation to context:', conversation.id)
     setConversations(prev => {
-      // تجنب التكرار
       const exists = prev.find(conv => conv.id === conversation.id)
       if (exists) {
         console.log('⚠️ Conversation already exists, updating instead')
@@ -76,12 +74,12 @@ export function ChatProvider({ children }: ChatProviderProps) {
       )
     )
     
-    // تحديث المحادثة الحالية إذا كانت هي المحدثة
     if (currentConversation?.id === conversationId) {
       setCurrentConversation(prev => prev ? { ...prev, ...updates } : null)
     }
   }
 
+  // hello
   const refreshConversations = async () => {
     console.log('🔄 Refreshing conversations...')
     await loadConversations()

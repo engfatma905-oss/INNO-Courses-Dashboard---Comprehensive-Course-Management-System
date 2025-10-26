@@ -258,13 +258,11 @@ interface AppContextType {
   fetchPayments: () => Promise<void>;
   fetchPaymentById: (id: string) => Promise<PaymentDetails | null>;
   
-  // Modules actions (thin wrappers)
   createModule: (data: ModuleFormData) => Promise<CourseModule | null>;
   updateModule: (id: string, data: Partial<ModuleFormData>) => Promise<CourseModule | null>;
   getModuleById: (id: string) => Promise<CourseModule | null>;
   deleteModule: (id: string) => Promise<boolean>;
   
-  // Lessons actions (thin wrappers)
   createLesson: (data: LessonFormData) => Promise<Lesson | null>;
   updateLesson: (id: string, data: Partial<LessonFormData>) => Promise<Lesson | null>;
   getLessonById: (id: string) => Promise<Lesson | null>;
