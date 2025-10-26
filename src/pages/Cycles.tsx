@@ -5,7 +5,6 @@ import { Plus, RefreshCw, Edit3, Trash2 } from 'lucide-react'
 
 function formatDateInputValue (isoOrYmd: string) {
   if (!isoOrYmd) return ''
-  // Accept ISO like 2025-11-01T00:00:00.000Z or YYYY-MM-DD
   return isoOrYmd.slice(0, 10)
 }
 

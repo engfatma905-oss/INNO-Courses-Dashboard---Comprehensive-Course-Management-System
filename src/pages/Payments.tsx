@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Search, CreditCard, DollarSign } from 'lucide-react';
-// import Button from '@/components/UI/Button';
 import { Card } from '@/components/UI/Card';
 import PageHeader from '@/components/UI/PageHeader';
-// import { Payment } from '@/types';
 import { useApp } from '@/contexts/AppContext';
 
 function PaymentsPage() {
