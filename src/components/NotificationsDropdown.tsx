@@ -50,21 +50,14 @@ function NotificationsDropdown () {
 
   const handleMarkAsRead = async (notificationId: string) => {
     try {
-      console.log('🔔 Marking notification as read:', notificationId)
       await api.notifications.markAsRead(notificationId)
-      
-      setNotifications(prev => {
-        const updated = prev.map(n =>
+      setNotifications(prev =>
+        prev.map(n =>
           n.id === notificationId ? { ...n, is_read: true } : n
         )
-        console.log('✅ Notifications updated:', {
-          before: prev.filter(n => !n.is_read).length,
-          after: updated.filter(n => !n.is_read).length
-        })
-        return updated
-      })
+      )
     } catch (error) {
-      console.error('❌ Error marking notification as read:', error)
+      console.error('Error marking notification as read:', error)
     }
   }
 

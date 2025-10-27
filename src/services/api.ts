@@ -1143,7 +1143,7 @@ export const notificationsApi = {
   markAsRead: async (notificationId: string): Promise<ApiResponse<{ message: string }>> => {
     try {
       console.log('🔔 Marking notification as read:', notificationId)
-      const response = await apiRequest<ApiResponse<{ message: string }>>(`/notifications/${notificationId}/read`, {
+      const response = await apiRequest<ApiResponse<{ message: string }>>(`/notifications/admin/${notificationId}/read`, {
         method: 'PATCH'
       })
       console.log('✅ Notification marked as read successfully:', response)
