@@ -2,7 +2,7 @@
   "name": "inno-courses-dashboard",
   "version": "1.0.0",
   "type": "module",
-  "description": "Dashboard for managing courses content",
+  "description": "Course management dashboard with real-time chat, student/instructor management, payments tracking, notifications, and cycles. Built with React 18, TypeScript, Tailwind CSS, Firebase, and Socket.io.",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
